@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
-name: helmdocs
+name: Helm Docs
 
 "on":
   workflow_dispatch:
@@ -8,11 +8,16 @@ name: helmdocs
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
 jobs:
   helmdocs:
+    name: Helm Docs
     runs-on: ubuntu-latest
 
     steps:

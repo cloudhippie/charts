@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
-name: testing
+name: General Checks
 
 "on":
   pull_request:
@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   testing:
+    name: General Checks
     runs-on: ubuntu-latest
 
     steps:

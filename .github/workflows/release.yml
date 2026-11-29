@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
-name: release
+name: Chart Release
 
 "on":
   workflow_dispatch:
@@ -9,8 +9,8 @@ name: release
       - master
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   release:
+    name: Chart Release
     runs-on: ubuntu-latest
 
     steps:
