@@ -27,7 +27,7 @@ helm install hcloud-csi-mgmt cloudhippie/hcloud-csi-mgmt
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | tboerger | <thomas@webhippie.de> | <https://github.com/tboerger> |
 

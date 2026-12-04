@@ -27,7 +27,7 @@ helm install hcloud-ccm-mgmt cloudhippie/hcloud-ccm-mgmt
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | tboerger | <thomas@webhippie.de> | <https://github.com/tboerger> |
 
