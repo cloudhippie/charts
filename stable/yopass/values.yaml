@@ -154,6 +154,30 @@ ingress:
   # -- Additional labels for the ingress
   labels: {}
 
+httpRoute:
+  # -- Enable http route from gateway API
+  enabled: false
+
+  # -- Additional annotations for the http route
+  annotations: {}
+
+  # -- Additional labels for the http route
+  labels: {}
+
+  # -- Parent refs to attach the http route
+  parentRefs: []
+
+  # -- Hostnames used for the http route
+  hostnames:
+    - example.local
+
+  # -- Rules used to define routing rules
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+
 metrics:
   # -- Enable metrics
   enabled: true
@@ -206,7 +230,6 @@ config:
   # -- (int) Max length of encrypted secret
   maxLength: 10000
 
-# -- Optional second deployment in read-only mode
 readOnly:
   # -- Enable rendering a second, read-only instance (resources suffixed with -readonly)
   enabled: false
@@ -279,6 +302,30 @@ readOnly:
 
     # -- Additional labels for the read-only ingress
     labels: {}
+
+  httpRoute:
+    # -- Enable http route from gateway API
+    enabled: false
+
+    # -- Additional annotations for the http route
+    annotations: {}
+
+    # -- Additional labels for the http route
+    labels: {}
+
+    # -- Parent refs to attach the http route
+    parentRefs: []
+
+    # -- Hostnames used for the http route
+    hostnames:
+      - example.local
+
+    # -- Rules used to define routing rules
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
 
 # -- Resources for the deployment
 resources:

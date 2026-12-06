@@ -1,6 +1,6 @@
 # yopass
 
-![Version: 12.0.0](https://img.shields.io/badge/Version-12.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 17.0.0](https://img.shields.io/badge/AppVersion-17.0.0-informational?style=flat-square)
+![Version: 12.1.0](https://img.shields.io/badge/Version-12.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 17.0.0](https://img.shields.io/badge/AppVersion-17.0.0-informational?style=flat-square)
 
 Secure sharing of secrets, passwords and files
 
@@ -38,6 +38,20 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+```
+
+### HTTPRoute Enabled (Gateway API)
+
+```console
+httpRoute:
+  enabled: true
+
+  parentRefs:
+    - name: platform
+      namespace: gateway-system
+
+  hostnames:
+    - yopass.example.com
 ```
 
 ### Redis Storage
@@ -109,6 +123,12 @@ memcached:
 | extraVolumeMounts | list | `[]` | List of extra volume mounts |
 | extraVolumes | list | `[]` | List of extra volumes |
 | fullnameOverride | string | `""` | Override the fullname |
+| httpRoute.annotations | object | `{}` | Additional annotations for the http route |
+| httpRoute.enabled | bool | `false` | Enable http route from gateway API |
+| httpRoute.hostnames | list | `["example.local"]` | Hostnames used for the http route |
+| httpRoute.labels | object | `{}` | Additional labels for the http route |
+| httpRoute.parentRefs | list | `[]` | Parent refs to attach the http route |
+| httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules used to define routing rules |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | image.pullSecrets | list | `[]` | Optional name of pull secret if using a private registry |
 | image.repository | string | `"jhaals/yopass"` | Image repository used by deployment |
@@ -150,13 +170,18 @@ memcached:
 | networkPolicy.ingressServiceMatch | list | `[]` | Match to allow ingress traffic to service port |
 | nodeSelector | object | `{}` | Node selector for the deployment |
 | podSecurityContext | object | `{}` | Security context for the pod |
-| readOnly | object | `{"affinity":{},"enabled":false,"envFromConfigMaps":[],"envFromSecrets":[],"extraEnvSecrets":{},"extraEnvVariables":{},"ingress":{"annotations":{},"className":null,"enabled":false,"hosts":[{"host":"example.local","paths":[{"path":"/","pathType":"Prefix"}]}],"labels":{},"tls":[]},"nodeSelector":{},"replicaCount":null,"resources":{},"service":{"annotations":{},"enabled":true,"internalPort":null,"labels":{},"port":null,"type":null},"tolerations":[]}` | Optional second deployment in read-only mode |
 | readOnly.affinity | object | `{}` | Affinity for the read-only deployment (defaults to .Values.affinity) |
 | readOnly.enabled | bool | `false` | Enable rendering a second, read-only instance (resources suffixed with -readonly) |
 | readOnly.envFromConfigMaps | list | `[]` | List of environment variables from existing configmaps for read-only instance |
 | readOnly.envFromSecrets | list | `[]` | List of environment variables from existing secrets for read-only instance |
 | readOnly.extraEnvSecrets | object | `{}` | Extra environment variables from secrets for read-only instance |
 | readOnly.extraEnvVariables | object | `{}` | Extra environment variables for read-only instance |
+| readOnly.httpRoute.annotations | object | `{}` | Additional annotations for the http route |
+| readOnly.httpRoute.enabled | bool | `false` | Enable http route from gateway API |
+| readOnly.httpRoute.hostnames | list | `["example.local"]` | Hostnames used for the http route |
+| readOnly.httpRoute.labels | object | `{}` | Additional labels for the http route |
+| readOnly.httpRoute.parentRefs | list | `[]` | Parent refs to attach the http route |
+| readOnly.httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules used to define routing rules |
 | readOnly.ingress.annotations | object | `{}` | Additional annotations for the read-only ingress |
 | readOnly.ingress.className | string | `nil` | Class name for the ingress resource |
 | readOnly.ingress.enabled | bool | `false` | Enable ingress for read-only instance |

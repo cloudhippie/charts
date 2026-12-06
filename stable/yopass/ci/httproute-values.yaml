@@ -1,0 +1,25 @@
+---
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: platform
+      namespace: gateway-system
+  hostnames:
+    - yopass-internal.example.com
+
+readOnly:
+  enabled: true
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - name: platform
+        namespace: gateway-system
+    hostnames:
+      - yopass-public.example.com
+
+memcached:
+  enabled: true
+
+resources: {}
+
+...

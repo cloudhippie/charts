@@ -41,6 +41,20 @@ ingress:
           pathType: Prefix
 ```
 
+### HTTPRoute Enabled (Gateway API)
+
+```console
+httpRoute:
+  enabled: true
+
+  parentRefs:
+    - name: platform
+      namespace: gateway-system
+
+  hostnames:
+    - {{ template "chart.name" . }}.example.com
+```
+
 ### Redis Storage
 
 > **Warning:** Use this deployment only for testing, we recommend a proper

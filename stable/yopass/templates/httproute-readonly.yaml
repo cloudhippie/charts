@@ -1,0 +1,46 @@
+{{- if and .Values.readOnly.enabled .Values.readOnly.httpRoute.enabled -}}
+{{- $serviceName := print (include "yopass.fullname" .) "-readonly" }}
+{{- $servicePort := default .Values.service.port .Values.readOnly.service.port }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+
+metadata:
+  name: {{ include "yopass.fullname" . }}-readonly
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "yopass.labels" . | nindent 4 }}
+{{- if .Values.readOnly.httpRoute.labels }}
+    {{- toYaml .Values.readOnly.httpRoute.labels | nindent 4 }}
+{{- end }}
+{{- if .Values.readOnly.httpRoute.annotations }}
+  annotations:
+    {{- toYaml .Values.readOnly.httpRoute.annotations | nindent 4 }}
+{{- end }}
+
+spec:
+  {{- with .Values.readOnly.httpRoute.parentRefs }}
+  parentRefs:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .Values.readOnly.httpRoute.hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range .Values.readOnly.httpRoute.rules }}
+    - {{- with .matches }}
+      matches:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .filters }}
+      filters:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: {{ $serviceName }}
+          port: {{ $servicePort }}
+          weight: 1
+    {{- end }}
+{{- end }}
