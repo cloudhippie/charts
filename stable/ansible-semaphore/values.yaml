@@ -152,6 +152,30 @@ ingress:
   # -- Additional labels for the ingress
   labels: {}
 
+httpRoute:
+  # -- Enable http route from gateway API
+  enabled: false
+
+  # -- Additional annotations for the http route
+  annotations: {}
+
+  # -- Additional labels for the http route
+  labels: {}
+
+  # -- Parent refs to attach the http route
+  parentRefs: []
+
+  # -- Hostnames used for the http route
+  hostnames:
+    - example.local
+
+  # -- Rules used to define routing rules
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+
 persistence:
   # -- Enable persistence for workdir
   enabled: true

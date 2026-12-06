@@ -1,6 +1,6 @@
 # ansible-semaphore
 
-![Version: 15.7.0](https://img.shields.io/badge/Version-15.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.20.24](https://img.shields.io/badge/AppVersion-2.20.24-informational?style=flat-square)
+![Version: 15.8.0](https://img.shields.io/badge/Version-15.8.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.20.24](https://img.shields.io/badge/AppVersion-2.20.24-informational?style=flat-square)
 
 Modern and open-source alternative to AWX/Tower
 
@@ -38,6 +38,20 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+```
+
+### HTTPRoute Enabled (Gateway API)
+
+```console
+httpRoute:
+  enabled: true
+
+  parentRefs:
+    - name: platform
+      namespace: gateway-system
+
+  hostnames:
+    - ansible-semaphore.example.com
 ```
 
 ### Bundled MariaDB
@@ -183,6 +197,12 @@ oidc:
 | general.sshConfigPath | string | `"~/.ssh/config"` | Path to SSH config |
 | general.tmpPath | string | `"/tmp/semaphore"` | Working directory for Semaphore |
 | general.useRemoteRunner | bool | `false` | Enable usage of remote runners |
+| httpRoute.annotations | object | `{}` | Additional annotations for the http route |
+| httpRoute.enabled | bool | `false` | Enable http route from gateway API |
+| httpRoute.hostnames | list | `["example.local"]` | Hostnames used for the http route |
+| httpRoute.labels | object | `{}` | Additional labels for the http route |
+| httpRoute.parentRefs | list | `[]` | Parent refs to attach the http route |
+| httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules used to define routing rules |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy |
 | image.pullSecrets | list | `[]` | Optional name of pull secret if using a private registry |
 | image.repository | string | `"semaphoreui/semaphore"` | Image repository used by deployment |

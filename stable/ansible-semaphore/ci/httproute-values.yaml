@@ -1,0 +1,8 @@
+---
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: platform
+      namespace: gateway-system
+
+...
