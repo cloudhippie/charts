@@ -1,9 +1,9 @@
 dependencies:
 - name: mariadb
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.17.3
+  version: 0.18.0
 - name: postgres
   repository: oci://registry-1.docker.io/cloudpirates
   version: 0.23.0
-digest: sha256:601d666bfa9d6969276ab67b2f1488e0bd122fb5f0f5a3337b3234258abea32e
-generated: "2026-12-03T09:57:05.224708426Z"
+digest: sha256:4d8e1827839db8ec25740bbd4b5057b6b76e339e11146bc4eb93b7b99e18a28a
+generated: "2026-12-07T21:32:19.460068669Z"
