@@ -14,11 +14,11 @@ dependencies:
 - condition: redis.enabled
   name: redis
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.42.1
+  version: 0.42.3
 - condition: memcached.enabled
   name: memcached
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.14.14
+  version: 0.14.15
 description: Secure sharing of secrets, passwords and files
 home: https://yopass.se/
 icon: https://raw.githubusercontent.com/jhaals/yopass/master/logo/yopass.svg
@@ -34,4 +34,4 @@ name: yopass
 sources:
 - https://github.com/jhaals/yopass
 type: application
-version: 12.1.0
+version: 12.1.1
