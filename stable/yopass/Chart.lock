@@ -4,6 +4,6 @@ dependencies:
   version: 0.42.3
 - name: memcached
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.14.14
-digest: sha256:edeb6b5e98e01433c183fa874d960665d10a5aebe395837ce648d4c525a0ed75
-generated: "2026-12-12T01:17:31.31234547Z"
+  version: 0.14.15
+digest: sha256:97234cc8a5ebf093b9ea85a7392274d49cb90349e380ceb4318ed6c382516724
+generated: "2026-12-12T01:17:32.566089583Z"
