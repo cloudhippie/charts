@@ -1,9 +1,9 @@
 dependencies:
 - name: redis
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.42.10
+  version: 0.42.11
 - name: memcached
   repository: oci://registry-1.docker.io/cloudpirates
   version: 0.14.15
-digest: sha256:217dca4943e716972b275414294fefa89200380d94c28bc1fb3893429d584527
-generated: "2026-12-21T17:41:53.484651691Z"
+digest: sha256:9339b5f6be64254895f9023a30665a61ebc838cd3508bc829cdc63df9015ceed
+generated: "2026-12-22T15:39:24.621308218Z"
