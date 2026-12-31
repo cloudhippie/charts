@@ -1,6 +1,6 @@
 # yopass
 
-![Version: 12.2.2](https://img.shields.io/badge/Version-12.2.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 17.1.0](https://img.shields.io/badge/AppVersion-17.1.0-informational?style=flat-square)
+![Version: 12.2.3](https://img.shields.io/badge/Version-12.2.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 17.1.0](https://img.shields.io/badge/AppVersion-17.1.0-informational?style=flat-square)
 
 Secure sharing of secrets, passwords and files
 
@@ -102,8 +102,8 @@ memcached:
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://registry-1.docker.io/cloudpirates | memcached | 0.14.15 |
-| oci://registry-1.docker.io/cloudpirates | redis | 0.42.11 |
+| oci://registry-1.docker.io/cloudpirates | memcached | 0.14.16 |
+| oci://registry-1.docker.io/cloudpirates | redis | 0.42.16 |
 
 ## Values
 
